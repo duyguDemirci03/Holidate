@@ -1,0 +1,65 @@
+﻿@model Holidate.Models.Hotel
+
+@{
+    ViewBag.Title = "Otel Sil";
+}
+
+<h2>Otel Sil</h2>
+
+<p>Bu oteli silmek üzeresiniz. Lütfen bilgileri kontrol edin:</p>
+
+<div class="hotel-info-container" style="max-width:800px; margin-top:15px;">
+    <div class="row">
+        <div class="col-md-4">
+            @{
+                var imgs = (Model.ImageUrl ?? "")
+                           .Split('|')
+                           .Where(x => !string.IsNullOrWhiteSpace(x))
+                           .ToList();
+                var mainImg = imgs.FirstOrDefault();
+            }
+
+            @if (!string.IsNullOrEmpty(mainImg))
+            {
+                <img src="@mainImg" style="width:100%; max-height:220px; object-fit:cover; border-radius:8px;" />
+            }
+            else
+            {
+                <img src="~/Content/no-hotel.jpg" style="width:100%; max-height:220px; object-fit:cover; border-radius:8px;" />
+            }
+        </div>
+
+        <div class="col-md-8">
+            <dl class="dl-horizontal">
+                <dt>Otel Adı</dt>
+                <dd>@Html.DisplayFor(m => m.Name)</dd>
+
+                <dt>Şehir</dt>
+                <dd>@Html.DisplayFor(m => m.City)</dd>
+
+                <dt>Ülke</dt>
+                <dd>@Html.DisplayFor(m => m.Country)</dd>
+
+                <dt>Yıldız</dt>
+                <dd>@Html.DisplayFor(m => m.Stars)</dd>
+
+                <dt>Gecelik Fiyat</dt>
+                <dd>@Model.PricePerNight.ToString("0.##") ₺</dd>
+
+                <dt>Açıklama</dt>
+                <dd>@Html.DisplayFor(m => m.Description)</dd>
+            </dl>
+        </div>
+    </div>
+</div>
+
+@using (Html.BeginForm("Delete", "Hotels", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.HotelId)
+
+    <div class="form-group" style="margin-top:15px;">
+        <input type="submit" value="Bu Oteli Sil" class="btn btn-danger" />
+        @Html.ActionLink("Vazgeç", "Hotel_List", "Home", null, new { @class = "btn btn-default", style = "margin-left:8px;" })
+    </div>
+}

@@ -1,0 +1,221 @@
+﻿@model Holidate.Models.Hotel
+
+@{
+    ViewBag.Title = "Otel Düzenle";
+}
+
+<h2>Otel Düzenle</h2>
+
+@using (Html.BeginForm("Edit", "Hotels", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.HotelId)
+
+<div class="form-horizontal">
+    <h4>Hotel</h4>
+    <hr />
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <!-- Otel Adı -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <!-- Şehir -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.City, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.City, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <!-- Ülke -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.Country, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Country, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Country, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <!-- Yıldız -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.Stars, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Stars, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1", max = "5" } })
+            @Html.ValidationMessageFor(model => model.Stars, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <!-- Gecelik Fiyat -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.PricePerNight, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.PricePerNight, new { htmlAttributes = new { @class = "form-control", type = "number", step = "0.01" } })
+            @Html.ValidationMessageFor(model => model.PricePerNight, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Mevcut Oda Tipleri</label>
+        <div class="checkbox-group" style="display: flex; gap: 20px; margin-top: 10px;">
+            <label>
+                @Html.CheckBoxFor(model => model.HasStandart) Standart Oda
+            </label>
+            <label>
+                @Html.CheckBoxFor(model => model.HasFamily) Aile Odası
+            </label>
+            <label>
+                @Html.CheckBoxFor(model => model.HasDeluxe) Deluxe Oda
+            </label>
+            <label>
+                @Html.CheckBoxFor(model => model.HasSuite) Suit Oda
+            </label>
+        </div>
+    </div>
+
+    <!-- Açıklama -->
+    <div class="form-group">
+        @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextAreaFor(model => model.Description, 4, 50, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.AccommodationType, "Konaklama Tipi", new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextBoxFor(m => m.AccommodationType, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.AccommodationNotes, "Konaklama Açıklaması", new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextAreaFor(m => m.AccommodationNotes, 4, 60, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.GeneralInfo, "Genel Bilgiler", new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextAreaFor(m => m.GeneralInfo, 4, 60, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.LocationInfo, "Konum Bilgileri", new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextAreaFor(m => m.LocationInfo, 3, 60, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Facilities, "Otel Özellikleri (virgülle ayır)", new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextAreaFor(m => m.Facilities, 3, 60, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.FreeActivities, "Ücretsiz Aktiviteler", new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextAreaFor(m => m.FreeActivities, 3, 60, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.PaidActivities, "Ücretli Aktiviteler", new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextAreaFor(m => m.PaidActivities, 3, 60, new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.OtherNotes, "Diğer Notlar", new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.TextAreaFor(m => m.OtherNotes, 3, 60, new { @class = "form-control" })
+        </div>
+    </div>
+
+
+
+
+
+    <!-- ÇOKLU GÖRSEL URL ALANI (Edit için) -->
+    <div class="form-group">
+        <label class="control-label col-md-2">Görsel URL'leri</label>
+        <div class="col-md-10">
+            <div id="image-list">
+                @{
+                    // Mevcut görselleri parçala
+                    var imgs = (Model.ImageUrl ?? "")
+                               .Split('|')
+                               .Where(x => !string.IsNullOrWhiteSpace(x))
+                               .ToList();
+
+                    if (!imgs.Any())
+                    {
+                        imgs.Add(""); // hiç yoksa en az 1 input olsun
+                    }
+
+                    var idx = 1;
+                    foreach (var url in imgs)
+                    {
+                        <input type="text"
+                               name="images"
+                               value="@url"
+                               class="form-control"
+                               style="margin-bottom:5px;"
+                               placeholder="Görsel @idx URL" />
+                        idx++;
+                    }
+                }
+            </div>
+
+            <button type="button" id="add-image" class="btn btn-default" style="margin-top:8px;">
+                + Görsel Ekle
+            </button>
+
+            <span style="font-size:11px; color:#777; display:block; margin-top:4px;">
+            </span>
+        </div>
+    </div>
+
+    <!-- KAYDET BUTONU -->
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Kaydet" class="btn btn-primary" />
+        </div>
+    </div>
+</div>
+}
+
+<div>
+    @Html.ActionLink("Otellere geri dön", "Hotel_List", "Home")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jquery")
+    <script>
+        $(function () {
+            var imageIndex = $('#image-list input[name="images"]').length;
+
+            $('#add-image').click(function () {
+                imageIndex++;
+                var input = '<input type="text" name="images" class="form-control" ' +
+                            'style="margin-top:5px;" placeholder="Görsel ' + imageIndex + ' URL" />';
+                $('#image-list').append(input);
+            });
+        });
+    </script>
+}

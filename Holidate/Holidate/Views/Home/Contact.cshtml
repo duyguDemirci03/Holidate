@@ -1,0 +1,114 @@
+﻿@model Holidate.Models.ContactMessage
+
+@{
+    ViewBag.Title = "İletişim";
+}
+
+<main class="container">
+    <section class="page-hero small">
+        <h1>Bizimle İletişime Geçin</h1>
+        <p>7/24 destek ekibimiz sorularınız için hazır.</p>
+    </section>
+
+    <section class="grid two">
+
+        @using (Html.BeginForm("Contact", "Home", FormMethod.Post, new { id = "contactForm", @class = "form card-soft", novalidate = "novalidate" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-row">
+                <label for="name">Ad Soyad</label>
+                @Html.TextBoxFor(x => x.Name, new { id = "name", required = "required" })
+                <span class="error" id="eName">@Html.ValidationMessageFor(x => x.Name)</span>
+            </div>
+
+            <div class="form-row">
+                <label for="cEmail">E-posta</label>
+                @Html.TextBoxFor(x => x.Email, new { id = "cEmail", type = "email", required = "required" })
+                <span class="error" id="eEmail">
+                    @Html.ValidationMessageFor(x => x.Email)
+                </span>
+            </div>
+
+            <div class="form-row">
+                <label for="topic">Konu</label>
+                @Html.DropDownListFor(
+                    x => x.Topic,
+                    new SelectList(new[] { "Rezervasyon", "Ödeme", "İptal/İade", "Diğer" }),
+                    "Seçiniz",
+                    new { id = "topic", required = "required" }
+                )
+                <span class="error" id="eTopic">
+                    @Html.ValidationMessageFor(x => x.Topic)
+                </span>
+
+            </div>
+
+            <div class="form-row">
+                <label for="message">Mesaj</label>
+                @Html.TextAreaFor(x => x.Message, new { id = "message", rows = 5, required = "required" })
+                <span class="error" id="eMessage">
+                    @Html.ValidationMessageFor(x => x.Message)
+                </span>
+
+            </div>
+
+            <label class="checkbox">
+                @Html.CheckBoxFor(x => x.Consent, new { id = "consent" })
+                <span>KVKK aydınlatma metnini okudum ve kabul ediyorum.</span>
+            </label>
+
+            <button type="submit" class="btn">Gönder</button>
+
+            if (ViewBag.Success != null)
+            {
+                <script>
+
+                    document.addEventListener('DOMContentLoaded', function () {
+                    var msg = document.getElementById('contactMsg');
+                    if(msg) msg.textContent = '@ViewBag.Success';
+                  });
+                </script>
+            }
+
+            <div id="successModal" class="modal" aria-hidden="true" role="dialog" aria-label="Başarılı">
+                <div class="modal-content">
+                    <button type="button" data-close-modal class="btn">Kapat</button>
+                    <p>Mesajınız alındı.</p>
+                </div>
+            </div>
+
+            <p id="contactMsg" class="form-msg" role="status" aria-live="polite"></p>
+
+        }
+
+        <aside class="card-soft">
+            <h2>Merkez Ofis</h2>
+            <p>
+                Holidate Turizm A.Ş.<br />
+                Beykoz Pınargül sok. No:5 İstanbul / Türkiye
+            </p>
+
+            <p>
+                Destek:
+                <a href="mailto:support@holidate.com">support@holidate.com</a><br />
+                Telefon:
+                <a href="tel:+908508852525">+90 850 885 25 25</a>
+            </p>
+
+            <div class="map" role="img" aria-label="Harita">
+                <img src="@Url.Content("~/Content/img/contactMap.png")" />
+            </div>
+
+            <details>
+                <summary>Sık sorulan sorular</summary>
+                <ul class="faq">
+                    <li><strong>İptal koşulları?</strong> Otel politikalarına göre değişir.</li>
+                    <li><strong>Ödeme güvenliği?</strong> 3D Secure destekli ödeme altyapısı.</li>
+                    <li><strong>Müşteri hizmetleri?</strong> 0850 885 2525</li>
+                </ul>
+            </details>
+        </aside>
+
+    </section>
+</main>

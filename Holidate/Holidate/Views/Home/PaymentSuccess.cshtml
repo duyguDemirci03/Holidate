@@ -1,0 +1,61 @@
+﻿@model Holidate.Models.BookingDraft
+@{
+    ViewBag.Title = "Ödeme Başarılı";
+}
+
+<div class="container" style="max-width:800px; margin-top: 50px;">
+    <div style="background:#fff; border:1px solid #eee; border-radius:12px; padding:30px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        <div style="text-align:center; margin-bottom:20px;">
+            <h2 style="color:darkgreen; font-size: 28px;">Ödeme Başarılı ✅</h2>
+            <p style="color:#555; font-size: 16px;">Tebrikler! Tatil planınız başarıyla onaylandı.</p>
+        </div>
+
+        <hr style="border:0; border-top:1px solid #eee; margin:20px 0;" />
+
+        <h4 style="color:#003c80; margin-bottom:15px; border-bottom: 2px solid #f0f0f0; padding-bottom: 5px;">Rezervasyon Özeti</h4>
+
+        <div style="line-height: 2; color: #000000;">
+            @* Tüm içeriği siyah yapar *@
+
+            <p style="color: #000000;">
+                <strong style="color: #000000;">Otel Adı:</strong>
+                <span style="color: #000000;">@(Model.Hotel != null ? Model.Hotel.Name : "Otel Bilgisi Bulunamadı")</span>
+            </p>
+
+            <p style="color: #000000;">
+                <strong style="color: #000000;">Oda Tipi:</strong>
+                <span style="color: #000000;">@Model.RoomType</span>
+            </p>
+
+            <p style="color: #000000;">
+                <strong style="color: #000000;">Giriş:</strong>
+                <span style="color: #000000;">@(Model.CheckIn.HasValue ? Model.CheckIn.Value.ToShortDateString() : "-")</span>
+            </p>
+
+            <p style="color: #000000;">
+                <strong style="color: #000000;">Çıkış:</strong>
+                <span style="color: #000000;">@(Model.CheckOut.HasValue ? Model.CheckOut.Value.ToShortDateString() : "-")</span>
+            </p>
+
+            <p style="color: #000000;">
+                <strong style="color: #000000;">Kişi Sayısı:</strong>
+                <span style="color: #000000;">
+                    @(Model.Adults + Model.Children) Kişi
+                    (@Model.Adults Yetişkin @(Model.Children > 0 ? ", " + Model.Children + " Çocuk" : ""))
+                </span>
+            </p>
+
+            <p style="font-size: 18px; color: #000000; margin-top: 10px;">
+                <strong style="color: #000000;">Toplam Tutar:</strong>
+                <span style="color: #000000;">@Model.TotalPrice.ToString("N0") ₺</span>
+            </p>
+        </div>
+
+        <div style="margin-top:25px; text-align: center;">
+            @Html.ActionLink("Ana Sayfaya Dön", "Index", "Home", null, new { @class = "btn", style = "background:#003c80; color:#fff; padding:12px 24px; border-radius:8px; text-decoration:none; display:inline-block; font-weight:600;" })
+
+            @* İsteğe bağlı: Yazdır butonu *@
+            <button onclick="window.print()" style="margin-left:10px; padding:12px 24px; border-radius:8px; border:1px solid #ccc; background:#fff; cursor:pointer;">Yazdır</button>
+        </div>
+    </div>
+</div>

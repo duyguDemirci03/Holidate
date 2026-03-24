@@ -1,0 +1,259 @@
+﻿@model Holidate.Models.BookingDraft
+
+@{
+    ViewBag.Title = "Ödeme Ekranı";
+}
+
+<style>
+    .payment-page * {
+        color: #000 !important;
+    }
+
+    .payment-box {
+        background: #f8f9fa !important;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+    }
+
+    .payment-title {
+        color: #ff8c00 !important;
+        font-weight: 800;
+        margin-bottom: 20px;
+        letter-spacing: .5px;
+    }
+
+    .form-control-custom {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: #fff !important;
+        color: #000 !important;
+        outline: none;
+    }
+
+        .form-control-custom:focus {
+            border-color: #ff8c00;
+            box-shadow: 0 0 0 3px rgba(255,140,0,.15);
+        }
+
+    .pay-error {
+        background: #ffe9e9;
+        border: 1px solid #ffb4b4;
+        color: #8a1f1f !important;
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 15px;
+    }
+
+    .pay-btn {
+        background: #ff8c00;
+        color: #fff !important;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 10px;
+        width: 100%;
+        font-weight: 800;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+        .pay-btn:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+    .hint {
+        font-size: 13px;
+        margin: 10px 0 15px;
+        color: #666 !important;
+    }
+</style>
+
+<div class="container payment-page" style="max-width: 1000px; margin-top: 30px;">
+    <h2 class="payment-title">ÖDEMEYİ TAMAMLA</h2>
+
+    @if (TempData["PayError"] != null)
+    {
+        <div class="pay-error">
+            @TempData["PayError"]
+        </div>
+    }
+
+    <div style="display:flex; gap:25px; flex-wrap:wrap;">
+
+        <!-- SOL: FORM -->
+        <div style="flex:2; min-width:350px;">
+            <div class="payment-box">
+                <h3 style="margin-top:0;">Müşteri ve Fatura Bilgileri</h3>
+
+                @using (Html.BeginForm("Pay", "Home", FormMethod.Post, new { id = "payForm" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="draftId" value="@Model.BookingDraftId" />
+
+                    <div style="display:flex; gap:15px; margin-bottom:15px;">
+                        <div style="flex:1;">
+                            <label>Ad Soyad</label>
+                            <input class="form-control-custom" name="FullName" required placeholder="Duygu Demirci" />
+                        </div>
+                        <div style="flex:1;">
+                            <label>E-posta</label>
+                            <input class="form-control-custom" name="Email" required type="email" placeholder="ornek@mail.com" />
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:15px; margin-bottom:15px;">
+                        <div style="flex:1;">
+                            <label>Telefon</label>
+                            <input class="form-control-custom" name="Phone" required placeholder="05xx xxx xx xx" />
+                        </div>
+                        <div style="flex:1;">
+                            <label>Ülke</label>
+                            <input class="form-control-custom" name="Country" placeholder="Türkiye" />
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:15px; margin-bottom:15px;">
+                        <div style="flex:1;">
+                            <label>Şehir</label>
+                            <input class="form-control-custom" name="City" required placeholder="Antalya" />
+                        </div>
+                        <div style="flex:1;">
+                            <label>Posta Kodu</label>
+                            <input class="form-control-custom" name="Zip" required placeholder="07000" />
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom:15px;">
+                        <label>Açık Adres</label>
+                        <textarea class="form-control-custom" name="AddressLine" rows="2" required placeholder="Mahalle, Sokak, No..."></textarea>
+                    </div>
+
+                    <hr />
+
+                    <h3>Kart Bilgileri</h3>
+
+                    <div style="margin-bottom:15px;">
+                        <label>Kart Numarası</label>
+                        <input class="form-control-custom" name="CardNumber" id="CardNumber" required maxlength="19" placeholder="0000 0000 0000 0000" />
+                    </div>
+
+                    <div style="display:flex; gap:15px; margin-bottom:10px;">
+                        <div style="flex:1;">
+                            <label>Son Kullanma</label>
+                            <input class="form-control-custom" name="Expiry" id="Expiry" required maxlength="5" placeholder="AA/YY" />
+                        </div>
+                        <div style="flex:1;">
+                            <label>CVV</label>
+                            <input class="form-control-custom" name="Cvv" id="Cvv" required maxlength="3" placeholder="123" />
+                        </div>
+                    </div>
+
+                    <div style="margin: 10px 0 10px;">
+                        <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
+                            <input type="checkbox" id="Agree" style="margin-top:5px;" required />
+                            <span>Ön bilgilendirme ve mesafeli satış sözleşmesini onaylıyorum.</span>
+                        </label>
+                    </div>
+
+                    <div id="payHint" class="hint">
+                        Lütfen bilgileri doldurun ve sözleşmeyi onaylayın.
+                    </div>
+
+                    <button id="payBtn" type="submit" class="pay-btn" disabled>
+                        Ödemeyi Güvenle Yap (@Model.TotalPrice.ToString("N0") ₺)
+                    </button>
+                }
+            </div>
+        </div>
+
+        <!-- SAĞ: ÖZET -->
+        <div style="flex:1; min-width:300px;">
+            <div class="payment-box" style="position:sticky; top:20px;">
+                <h3 style="margin-top:0;">Özet</h3>
+
+                <p>
+                    <strong>Otel:</strong>
+                    @(Model.Hotel != null ? Model.Hotel.Name : ("HotelId: " + Model.HotelId))
+                </p>
+                <p><strong>Oda:</strong> @Model.RoomType</p>
+                <hr />
+
+                <p><strong>Giriş:</strong> @(Model.CheckIn.HasValue ? Model.CheckIn.Value.ToShortDateString() : "-")</p>
+                <p><strong>Çıkış:</strong> @(Model.CheckOut.HasValue ? Model.CheckOut.Value.ToShortDateString() : "-")</p>
+                <p><strong>Süre:</strong> @Model.Nights Gece</p>
+                <hr />
+
+                <p><strong>Misafir:</strong> @(Model.Adults) Yetişkin, @(Model.Children) Çocuk</p>
+
+                <div style="background:#e7f3ff; padding:15px; border-radius:10px; margin-top:15px;">
+                    <span style="font-size:14px;">Toplam Tutar:</span><br />
+                    <strong style="font-size:24px; color:#008000 !important;">
+                        @Model.TotalPrice.ToString("N0") ₺
+                    </strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const card = document.getElementById('CardNumber');
+            const exp = document.getElementById('Expiry');
+            const cvv = document.getElementById('Cvv');
+            const agree = document.getElementById('Agree');
+            const btn = document.getElementById('payBtn');
+            const form = document.getElementById('payForm');
+            const hint = document.getElementById('payHint');
+
+            // Kart numarası maske: 16 hane + boşluk
+            card.addEventListener('input', e => {
+                let v = (e.target.value || '').replace(/\D/g, '').slice(0, 16);
+                e.target.value = v.replace(/(\d{4})(?=\d)/g, '$1 ');
+                check();
+            });
+
+            // Expiry maske: AA/YY
+            exp.addEventListener('input', e => {
+                let v = (e.target.value || '').replace(/\D/g, '').slice(0, 4);
+                if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2);
+                e.target.value = v;
+                check();
+            });
+
+            // CVV: 3 hane
+            cvv.addEventListener('input', e => {
+                e.target.value = (e.target.value || '').replace(/\D/g, '').slice(0, 3);
+                check();
+            });
+
+            function check() {
+                const isCardOk = card.value.replace(/\s/g, '').length === 16;
+                const isExpOk = /^\d{2}\/\d{2}$/.test(exp.value);
+                const isCvvOk = cvv.value.length === 3;
+                const isFormOk = form.checkValidity();
+                const finalOk = isCardOk && isExpOk && isCvvOk && isFormOk && agree.checked;
+
+                btn.disabled = !finalOk;
+
+                if (hint) {
+                    hint.textContent = finalOk
+                        ? "Ödemeye hazırsınız!"
+                        : "Lütfen kart bilgilerini, adresi ve sözleşmeyi kontrol edin.";
+                    hint.style.color = finalOk ? "darkgreen" : "#666";
+                }
+            }
+
+            agree.addEventListener('change', check);
+            form.addEventListener('input', check);
+
+            check();
+        })();
+    </script>
+}

@@ -1,0 +1,812 @@
+﻿@model IEnumerable<Holidate.Models.Hotel>
+
+@{
+    int nights = ViewBag.Nights != null ? (int)ViewBag.Nights : 0;
+    int totalPeople = ViewBag.TotalPeople != null ? (int)ViewBag.TotalPeople : 0;
+}
+
+<style>
+    .hotel-card {
+        border: 1px solid #eee;
+        border-radius: 12px;
+        margin: 20px auto;
+        background: #fff;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        max-width: 1100px;
+    }
+
+    .hotel-image {
+        position: relative;
+        padding: 0;
+    }
+
+        .hotel-image img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+    .image-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        line-height: 30px;
+        text-align: center;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        background: #ffffffcc;
+        cursor: pointer;
+    }
+
+        .image-nav-btn.left {
+            left: 10px;
+        }
+
+        .image-nav-btn.right {
+            right: 10px;
+        }
+
+        .image-nav-btn:hover {
+            background: #f0f0f0;
+        }
+
+    .hotel-body {
+        padding: 15px 20px 18px 20px;
+        height: 100%;
+    }
+
+    .hotel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .hotel-name {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #003c80;
+    }
+
+        .hotel-name:hover {
+            text-decoration: underline;
+        }
+
+    .hotel-location {
+        color: #555;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .hotel-badge {
+        display: inline-block;
+        padding: 3px 8px;
+        background: #ffb54a;
+        color: #fff;
+        border-radius: 4px;
+        font-size: 11px;
+        margin-bottom: 8px;
+    }
+
+    .hotel-features span {
+        display: inline-block;
+        font-size: 11px;
+        margin-right: 8px;
+        margin-bottom: 4px;
+        color: #555;
+    }
+
+    .hotel-rating {
+        text-align: right;
+        font-size: 12px;
+    }
+
+    .rating-text {
+        color: #555;
+        margin-bottom: 4px;
+    }
+
+    .rating-score {
+        background: #003c80;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 16px;
+        display: inline-block;
+    }
+
+    .hotel-actions {
+        text-align: right;
+        margin-top: 10px;
+    }
+
+    .btn-date,
+    .btn-detail,
+    .toolbar-btn {
+        border-radius: 4px;
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .btn-date {
+        background: #fff;
+        border: 1px solid #ccc;
+        margin-right: 8px;
+    }
+
+    .btn-detail {
+        background: #003c80;
+        border: none;
+        color: #fff;
+    }
+
+    .price-result {
+        display: inline-block;
+        margin-left: 10px;
+        color: darkgreen;
+        font-weight: 700 !important;
+        font-size: 15px;
+        margin-top: 4px;
+    }
+
+    /* ÜST TOOLBAR */
+    .hotel-toolbar {
+        max-width: 1100px;
+        margin: 10px auto 5px auto;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .toolbar-btn {
+        background: #fff;
+        border: 1px solid #ccc;
+        cursor: pointer;
+    }
+
+        .toolbar-btn:hover {
+            background: #f5f5f5;
+        }
+
+    .date-picker-wrapper,
+    .filter-wrapper,
+    .sort-wrapper {
+        position: relative;
+        display: inline-block;
+    }
+
+    .date-panel,
+    .filter-panel,
+    .sort-panel {
+        position: absolute;
+        top: 36px;
+        left: 0;
+        z-index: 10;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 10px;
+        min-width: 230px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        display: none;
+    }
+
+    .date-picker-wrapper:hover .date-panel {
+        display: block;
+    }
+
+    .filter-wrapper:hover .filter-panel {
+        display: block;
+    }
+
+    .sort-wrapper:hover .sort-panel {
+        display: block;
+    }
+
+    .date-panel label,
+    .filter-panel label {
+        display: block;
+        font-size: 11px;
+        margin-top: 4px;
+        color: darkblue;
+    }
+
+    .date-panel input,
+    .filter-panel input,
+    .filter-panel select {
+        width: 100%;
+        font-size: 12px;
+        padding: 3px 5px;
+        margin-top: 2px;
+        box-sizing: border-box;
+    }
+
+    .filter-panel-actions {
+        margin-top: 8px;
+        text-align: right;
+    }
+
+        .filter-panel-actions button {
+            font-size: 12px;
+            padding: 4px 8px;
+        }
+
+    /* SIRALA PANELİ */
+    .sort-panel {
+        min-width: 240px;
+    }
+
+        .sort-panel .sort-option {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 4px;
+            font-size: 12px;
+        }
+</style>
+
+<h2 style="max-width:1100px;margin:10px auto;">Oteller</h2>
+
+<!-- ÜST ARAÇ ÇUBUĞU -->
+<div class="hotel-toolbar">
+    <!-- 1. BUTON: Tarih seç + alt panel (tamamen JS ile) -->
+    <div class="date-picker-wrapper">
+        <button type="button" class="toolbar-btn">
+            Tarih Seç
+        </button>
+
+        <div class="date-panel">
+            <label>Giriş Tarihi</label>
+            <input type="date" id="checkIn" value="@ViewBag.CheckIn" />
+
+            <label>Çıkış Tarihi</label>
+            <input type="date" id="checkOut" value="@ViewBag.CheckOut" />
+
+            <label>Yetişkin</label>
+            <input type="number" id="adultsCount" min="1" value="@(@ViewBag.Adults ?? 2)" />
+
+            <label>Çocuk</label>
+            <input type="number" id="childrenCount" min="0" value="@(@ViewBag.Children ?? 0)" />
+
+            <div style="text-align:right; margin-top:8px;">
+                <button type="button" id="applyDates" class="toolbar-btn">
+                    Filtrele
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. BUTON: Sırala + alt panel -->
+    <div class="sort-wrapper">
+        <button type="button" class="toolbar-btn">
+            Sırala
+        </button>
+        <div class="sort-panel">
+            <button type="button"
+                    class="toolbar-btn sort-option"
+                    data-sort="price-asc">
+                Fiyat: En düşükten en yükseğe
+            </button>
+            <button type="button"
+                    class="toolbar-btn sort-option"
+                    data-sort="price-desc">
+                Fiyat: En yüksekten en düşüğe
+            </button>
+            <button type="button"
+                    class="toolbar-btn sort-option"
+                    data-sort="newest">
+                En yeniden en eskiye
+            </button>
+            <button type="button"
+                    class="toolbar-btn sort-option"
+                    data-sort="oldest">
+                En eskiden en yeniye
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. BUTON: Filtrele (şehir / yıldız / fiyat) -->
+    <div class="filter-wrapper">
+        <button type="button" class="toolbar-btn">
+            Filtrele
+        </button>
+        <div class="filter-panel">
+            <label for="filterCity">Şehir</label>
+            <input type="text" id="filterCity" placeholder="örn. Antalya" />
+
+            <label for="filterMinStars">Minimum Yıldız</label>
+            <select id="filterMinStars">
+                <option value="">Farketmez</option>
+                <option value="1">1+</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+                <option value="4">4+</option>
+                <option value="5">5</option>
+            </select>
+
+            <label for="filterMinPrice">Min Fiyat (gecelik)</label>
+            <input type="number" id="filterMinPrice" step="0.01" />
+
+            <label for="filterMaxPrice">Max Fiyat (gecelik)</label>
+            <input type="number" id="filterMaxPrice" step="0.01" />
+
+            <div class="filter-panel-actions">
+                <button type="button" id="clearFilters" class="toolbar-btn">Temizle</button>
+                <button type="button" id="applyFilters" class="toolbar-btn">Uygula</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <p>Şu anda listelenecek otel bulunmamaktadır.</p>
+}
+else
+{
+    var cardIndex = 0;
+
+    <div id="hotel-list">
+        @foreach (var item in Model)
+        {
+            var allImages = (item.ImageUrl ?? "")
+                            .Split('|')
+                            .Where(x => !string.IsNullOrWhiteSpace(x))
+                            .ToList();
+
+            var mainImage = allImages.FirstOrDefault();
+            var joinedImages = string.Join("|", allImages);
+            var imgId = $"hotel-img-{cardIndex}";
+            cardIndex++;
+
+            var priceInvariant = item.PricePerNight.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+            <div class="hotel-card"
+                 data-price="@priceInvariant"
+                 data-stars="@item.Stars"
+                 data-city="@item.City"
+                 data-id="@item.HotelId">
+                <div class="row">
+                    <!-- SOL: Görsel + sağ/sol oklar -->
+                    <div class="col-md-4 hotel-image">
+                        @if (!string.IsNullOrEmpty(mainImage))
+                        {
+                            <img id="@imgId"
+                                 src="@mainImage"
+                                 data-index="0"
+                                 data-images="@joinedImages" />
+                        }
+                        else
+                        {
+                            <img id="@imgId"
+                                 src="~/Content/no-hotel.jpg"
+                                 data-index="0"
+                                 data-images="" />
+                        }
+
+                        @if (allImages.Count > 1)
+                        {
+                            <button type="button"
+                                    class="image-nav-btn left img-prev"
+                                    data-target="@imgId">
+                                &lt;
+                            </button>
+                            <button type="button"
+                                    class="image-nav-btn right img-next"
+                                    data-target="@imgId">
+                                &gt;
+                            </button>
+                        }
+                    </div>
+
+                    <!-- SAĞ: Bilgi -->
+                    <div class="col-md-8">
+                        <div class="hotel-body">
+                            <div class="hotel-header">
+                                <div>
+                                    <div class="hotel-name">@item.Name</div>
+                                    <div class="hotel-location">
+                                        @item.Country - @item.City
+                                    </div>
+
+                                    <div class="hotel-badge">
+                                        Özel Fırsat
+                                    </div>
+
+                                    <div class="hotel-features">
+                                        <span>Kahvaltı</span>
+                                        <span>Alkolsüz Konsept</span>
+                                        <span>Mini Club</span>
+                                        <span>Spa &amp; Sağlık</span>
+                                    </div>
+
+                                    <div style="margin-top:8px; font-size:12px; color:#777;">
+                                        @item.Description
+                                    </div>
+                                </div>
+
+                                <div class="hotel-rating">
+                                    <div class="rating-text">Çok iyi</div>
+                                    <div class="rating-score">
+                                        @(item.Stars > 0 ? (7.5m + item.Stars * 0.2m).ToString("0.0") : "8,5")
+                                    </div>
+                                    <div style="font-size:11px; color:#777; margin-top:4px;">
+                                        @(item.Stars * 20 + 20) Değerlendirme
+                                    </div>
+                                </div>
+                            </div>
+
+                            @{
+                                decimal totalPrice = 0;
+                                if (nights > 0 && totalPeople > 0)
+                                {
+                                    totalPrice = item.PricePerNight * nights * totalPeople;
+                                }
+                            }
+
+                            <div class="hotel-actions">
+                                @if (nights > 0 && totalPeople > 0)
+                                {
+                                    <div class="price-result"
+                                         style="color:darkgreen; margin:6px 0; font-size:14px;">
+                                        @nights gece, @totalPeople kişi için toplam:
+                                        <span style="font-weight:900;">@totalPrice.ToString("N0") ₺</span>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="price-result"
+                                         style="font-size:14px; color:#777; margin-bottom:4px;">
+                                        Toplam fiyatı görmek için tarih ve kişi sayısı seçiniz.
+                                    </div>
+                                }
+
+                                @* Detay linki: başlangıçta sadece id gönderiyoruz.
+                                    JS ile nights & people querystring'e eklenecek. *@
+                                @Html.ActionLink(
+                                    "Detayları İncele",
+                                    "Info",
+                                    "Home",
+                                    new { id = item.HotelId },
+                                    new { @class = "btn-detail" }
+                                )
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<script>
+    (function () {
+        (function () {
+            // 1. Güncel verileri hafızadan çek
+            const nights = parseInt(localStorage.getItem('holidate_nights') || '1');
+            const adults = parseInt(localStorage.getItem('holidate_adults') || '1');
+            const children = parseInt(localStorage.getItem('holidate_children') || '0');
+            const totalPeople = adults + children;
+
+            // 2. Tüm otel kartlarını tara ve fiyatları güncelle
+            document.querySelectorAll('.hotel-card').forEach(card => {
+                // Otelin ham gecelik fiyatını bir data attribute'tan al (Örn: data-base-price)
+                const basePrice = parseFloat(card.getAttribute('data-base-price'));
+                const priceDisplay = card.querySelector('.hotel-price'); // Fiyatın yazdığı yerin class'ı
+
+                if (basePrice && priceDisplay) {
+                    // Yeni Toplam Fiyat = Gecelik * Gece Sayısı * Toplam Kişi
+                    const newTotal = basePrice * nights * totalPeople;
+
+                    // Ekrana yazdır
+                    priceDisplay.innerHTML = `
+                <span style="font-size:12px; color:#666; display:block;">${nights} Gece, ${totalPeople} Kişi</span>
+                <strong>${newTotal.toLocaleString('tr-TR')} ₺</strong>
+            `;
+                }
+            });
+        })();
+
+
+
+
+
+
+
+        var selectedNights = 0;
+        var selectedAdults = 0;
+        var selectedChildren = 0;
+
+        /* ---------- GÖRSEL SLIDER ---------- */
+        function changeImage(imgId, direction) {
+            var img = document.getElementById(imgId);
+            if (!img) return;
+
+            var data = img.getAttribute('data-images') || '';
+            var images = data.split('|').filter(function (x) { return x; });
+            if (images.length === 0) return;
+
+            var index = parseInt(img.getAttribute('data-index') || '0');
+
+            if (direction === 'next') {
+                index++;
+                if (index >= images.length) index = 0;
+            } else if (direction === 'prev') {
+                index--;
+                if (index < 0) index = images.length - 1;
+            }
+
+            img.src = images[index];
+            img.setAttribute('data-index', index);
+        }
+
+        /* ---------- TARIHE GÖRE GECE SAYISI ---------- */
+        function calculateNights(checkInStr, checkOutStr) {
+            if (!checkInStr || !checkOutStr) return 0;
+            var inDate = new Date(checkInStr);
+            var outDate = new Date(checkOutStr);
+            if (isNaN(inDate.getTime()) || isNaN(outDate.getTime())) return 0;
+
+            var diffMs = outDate - inDate;
+            var nights = diffMs / (1000 * 60 * 60 * 24);
+            if (nights < 1) nights = 1; // minimum 1 gece
+            return Math.floor(nights);
+        }
+
+        /* ---------- FIYAT SIRALAMA ---------- */
+        function sortHotels(order) {
+            var container = document.getElementById('hotel-list');
+            if (!container) return;
+
+            var cards = Array.prototype.slice.call(container.getElementsByClassName('hotel-card'));
+
+            cards.sort(function (a, b) {
+                var pa = parseFloat(a.getAttribute('data-price') || '0');
+                var pb = parseFloat(b.getAttribute('data-price') || '0');
+                if (order === 'asc') return pa - pb;
+                else return pb - pa;
+            });
+
+            cards.forEach(function (c) { container.appendChild(c); });
+        }
+
+        /* ---------- YENI / ESKI SIRALAMA (HotelId ile) ---------- */
+        function sortHotelsByDate(order) {
+            var container = document.getElementById('hotel-list');
+            if (!container) return;
+
+            var cards = Array.prototype.slice.call(container.getElementsByClassName('hotel-card'));
+
+            cards.sort(function (a, b) {
+                var ia = parseInt(a.getAttribute('data-id') || '0');
+                var ib = parseInt(b.getAttribute('data-id') || '0');
+                if (order === 'newest') return ib - ia; // büyük id = yeni
+                else return ia - ib;                    // küçük id = eski
+            });
+
+            cards.forEach(function (c) { container.appendChild(c); });
+        }
+
+        /* ---------- FILTRE ---------- */
+        function applyFilters() {
+            var cityInput = (document.getElementById('filterCity').value || '').toLowerCase();
+            var minStars = document.getElementById('filterMinStars').value;
+            var minPrice = parseFloat((document.getElementById('filterMinPrice').value || '').replace(',', '.'));
+            var maxPrice = parseFloat((document.getElementById('filterMaxPrice').value || '').replace(',', '.'));
+
+            if (isNaN(minPrice)) minPrice = null;
+            if (isNaN(maxPrice)) maxPrice = null;
+
+            var cards = document.getElementsByClassName('hotel-card');
+            Array.prototype.forEach.call(cards, function (card) {
+                var cardCity = (card.getAttribute('data-city') || '').toLowerCase();
+                var stars = parseInt(card.getAttribute('data-stars') || '0');
+                var price = parseFloat(card.getAttribute('data-price') || '0');
+
+                var visible = true;
+
+                if (cityInput && cardCity.indexOf(cityInput) === -1) visible = false;
+                if (minStars && stars < parseInt(minStars)) visible = false;
+                if (minPrice !== null && price < minPrice) visible = false;
+                if (maxPrice !== null && price > maxPrice) visible = false;
+
+                card.style.display = visible ? '' : 'none';
+            });
+        }
+
+        function clearFilters() {
+            document.getElementById('filterCity').value = '';
+            document.getElementById('filterMinStars').value = '';
+            document.getElementById('filterMinPrice').value = '';
+            document.getElementById('filterMaxPrice').value = '';
+            applyFilters();
+        }
+
+        /* ---------- SAYFA AÇILINCA LOCALSTORAGE'DAN GERİ YÜKLE ---------- */
+        function restoreFromStorage() {
+            var nights = parseInt(localStorage.getItem('holidate_nights') || '0');
+            var adults = parseInt(localStorage.getItem('holidate_adults') || '0');
+            var children = parseInt(localStorage.getItem('holidate_children') || '0');
+
+            var totalPeople = adults + children;
+            if (!nights || !totalPeople) {
+                return; // daha önce seçim yapılmamış
+            }
+
+            selectedNights = nights;
+            selectedAdults = adults;
+            selectedChildren = children;
+
+            // Kartlardaki toplam fiyatları yeniden yaz
+            var cards = document.querySelectorAll('.hotel-card');
+            cards.forEach(function (card) {
+                var pricePerNight = parseFloat(card.getAttribute('data-price') || '0');
+                var total = pricePerNight * nights * totalPeople;
+
+                var span = card.querySelector('.price-result');
+                if (span) {
+                    span.textContent = nights + ' gece, ' + totalPeople + ' kişi için toplam: ' +
+                        total.toLocaleString('tr-TR', { minimumFractionDigits: 0 }) + ' ₺';
+                }
+            });
+
+            // Detay linklerine de nights & people ekle
+            var detailLinks = document.querySelectorAll('.btn-detail');
+            detailLinks.forEach(function (link) {
+                var href = link.getAttribute('href') || '';
+                var baseHref = href.split('?')[0];
+                link.setAttribute(
+                    'href',
+                    baseHref + '?nights=' + nights + '&people=' + totalPeople
+                );
+            });
+        }
+
+        // SAYFA YÜKLENİR YÜKLENMEZ SEÇİMİ GERİ YÜKLE
+        // SAYFA YÜKLENİRKEN: reload ise seçimleri temizle, normal girişse geri yükle
+       // SAYFA YÜKLENİRKEN:
+// - ?reset=1 ile geldiysek  → seçimleri SIFIRLA
+// - reload (F5) ise          → seçimleri SIFIRLA
+// - diğer durumlarda         → localStorage'dan GERİ YÜKLE
+(function decideRestore() {
+
+    // Razor ile querystring'ten reset parametresini oku
+    var resetSelection = '@(Request["reset"] ?? "")' === '1';
+
+    var isReload = false;
+
+    if (window.performance && performance.getEntriesByType) {
+        var navs = performance.getEntriesByType("navigation");
+        if (navs && navs.length > 0 && navs[0].type === "reload") {
+            isReload = true;
+        }
+    } else if (window.performance && performance.navigation) {
+        if (performance.navigation.type === 1) { // 1 = RELOAD
+            isReload = true;
+        }
+    }
+
+    if (resetSelection || isReload) {
+        // Ana sayfadan "Tümünü Gör" ile geldiysek
+        // VEYA F5 yaptıysak → seçimleri sıfırla
+        localStorage.removeItem('holidate_nights');
+        localStorage.removeItem('holidate_adults');
+        localStorage.removeItem('holidate_children');
+        return; // restoreFromStorage çağırma
+    }
+
+    // Info'dan geri geldiysek (ve reset yoksa) → eski seçimi geri yükle
+    restoreFromStorage();
+})();
+
+
+        /* ---------- EVENT LISTENERS ---------- */
+        document.addEventListener('click', function (e) {
+            // Slider okları
+            if (e.target.classList.contains('img-next')) {
+                var targetId = e.target.getAttribute('data-target');
+                changeImage(targetId, 'next');
+            }
+            if (e.target.classList.contains('img-prev')) {
+                var targetId = e.target.getAttribute('data-target');
+                changeImage(targetId, 'prev');
+            }
+
+            // Tarih panelindeki Filtrele (tarih + yetişkin/çocuk + toplam fiyat hesapla)
+            if (e.target.id === 'applyDates') {
+                var checkIn = document.getElementById('checkIn').value;
+                var checkOut = document.getElementById('checkOut').value;
+                var nights = calculateNights(checkIn, checkOut);
+
+                var adultsInput = document.getElementById('adultsCount');
+                var childrenInput = document.getElementById('childrenCount');
+
+                var adults = adultsInput ? parseInt(adultsInput.value || '0') : 0;
+                var children = childrenInput ? parseInt(childrenInput.value || '0') : 0;
+
+                if (!nights) {
+                    alert('Lütfen geçerli bir giriş ve çıkış tarihi seçiniz.');
+                    selectedNights = 0;
+                    return;
+                }
+
+                if (adults <= 0 && children <= 0) {
+                    alert('Lütfen en az 1 kişi giriniz.');
+                    selectedNights = 0;
+                    return;
+                }
+
+                selectedNights = nights;
+                selectedAdults = adults;
+                selectedChildren = children;
+
+                // Hotel_Info sayfası da kullanabilsin diye localStorage'a yaz
+                localStorage.setItem('holidate_nights', selectedNights.toString());
+                localStorage.setItem('holidate_adults', selectedAdults.toString());
+                localStorage.setItem('holidate_children', selectedChildren.toString());
+                localStorage.setItem('holidate_checkIn', checkIn);   // <-- BU SATIR OLMALI
+                localStorage.setItem('holidate_checkOut', checkOut);
+
+                var totalPeople = selectedAdults + selectedChildren;
+
+                // Kartlardaki toplam fiyat yazılarını güncelle
+                var cards = document.querySelectorAll('.hotel-card');
+                cards.forEach(function (card) {
+                    var pricePerNight = parseFloat(card.getAttribute('data-price') || '0');
+                    var total = pricePerNight * selectedNights * totalPeople;
+
+                    var span = card.querySelector('.price-result');
+                    if (span) {
+                        span.textContent = selectedNights + ' gece, ' + totalPeople + ' kişi için toplam: ' +
+                            total.toLocaleString('tr-TR', { minimumFractionDigits: 0 }) + ' ₺';
+                    }
+                });
+
+                // Detay linklerine nights & people ekle
+                var detailLinks = document.querySelectorAll('.btn-detail');
+                detailLinks.forEach(function (link) {
+                    var href = link.getAttribute('href') || '';
+                    var baseHref = href.split('?')[0];
+                    link.setAttribute(
+                        'href',
+                        baseHref + '?nights=' + selectedNights + '&people=' + totalPeople
+                    );
+                });
+
+                alert('Tarih ve kişi bilgileri uygulandı: ' + nights + ' gece, ' + totalPeople + ' kişi');
+            }
+
+            // SIRALAMA seçenekleri
+            if (e.target.classList.contains('sort-option')) {
+                var sortType = e.target.getAttribute('data-sort');
+                if (sortType === 'price-asc') {
+                    sortHotels('asc');
+                } else if (sortType === 'price-desc') {
+                    sortHotels('desc');
+                } else if (sortType === 'newest') {
+                    sortHotelsByDate('newest');
+                } else if (sortType === 'oldest') {
+                    sortHotelsByDate('oldest');
+                }
+            }
+
+            // Filtre uygula / temizle
+            if (e.target.id === 'applyFilters') {
+                applyFilters();
+            }
+            if (e.target.id === 'clearFilters') {
+                clearFilters();
+            }
+        });
+    })();
+</script>
+
+

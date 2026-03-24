@@ -1,0 +1,164 @@
+﻿@{
+    ViewBag.Title = "Anasayfa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+    <!-- SOL ARAMA PANELİ + SAĞ BANNER CAROUSEL -->
+<section class="home-top" aria-label="Arama ve kampanya">
+    <!-- SOL ARAMA PANELİ -->
+    @using (Html.BeginForm("Hotel_List", "Home", FormMethod.Get))
+    {
+
+        <aside class="search-panel" aria-label="Tatil Ara">
+            <div class="tabs" role="tablist">
+                <button class="tab active" role="tab" aria-selected="true" data-tab="otel">Otel</button>
+                <button class="tab" role="tab" aria-selected="false" data-tab="paket">Paket Tur</button>
+
+            </div>
+
+            <form id="megaSearch" class="mega-search" role="search" aria-labelledby="megaLabel">
+                <h2 id="megaLabel">Tatil Ara</h2>
+
+                <label for="where" class="sr-only">Bölge / Otel / Kampanya</label>
+                <input id="where" name="destination" type="text" placeholder="Şehir, ilçe veya tatil bölgesi yazınız" autocomplete="off" />
+
+                <div class="row2">
+                    <div>
+                        <label for="checkin">Giriş Tarihi</label>
+                        <input id="checkin" name="checkIn" type="date" />
+                    </div>
+                    <div>
+                        <label for="checkout">Çıkış Tarihi</label>
+                        <input id="checkout" name="checkOut" type="date" />
+                    </div>
+                </div>
+
+                <div class="row2">
+                    <div class="stepper">
+                        <span>Yetişkin</span>
+                        <div>
+
+                            <input id="adults" name="adults" type="number" value="2" min="1" max="10" aria-label="Yetişkin sayısı" />
+
+                        </div>
+                    </div>
+                    <div class="stepper">
+                        <span>Çocuk</span>
+                        <div>
+                            <input id="children" name="children" type="number" value="0" min="0" max="10" aria-label="Çocuk sayısı" />
+                            <button type="button" class="step" data-target="kids" data-dir="1" aria-label="Çocuk artır">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="check-inline">
+                    <input type="checkbox" id="onlyAvailable" value="true"/>
+                    <span>Sadece Müsait Oteller</span>
+                </label>
+
+                <button class="btn wide" type="submit">Arama Yap</button>
+            </form>
+        </aside>
+    }
+        <!-- SAĞ BANNER CAROUSEL + PROMOLAR -->
+        <div class="home-right">
+            <section class="banner" aria-roledescription="carousel" aria-label="Kampanyalar">
+                <div class="slides" id="slides">
+                    <article class="slide active" style="--bg:url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=1600&auto=format&fit=crop')">
+                        <div class="slide-content">
+                            <h3>Juzdan ile Öde’ye Özel <br />7.500 TL’ye Varan Chip-Para</h3>
+                            <p>Seçili otellerde ve turlarda geçerlidir.</p>
+                            <a href="@Url.Action("Campaign", "Home")" class="promo-btn">
+                                Hemen incele!
+                            </a>
+
+                        </div>
+                    </article>
+                    <article class="slide">
+                        <div class="slide-content">
+                            <h3>Axess’e Özel Sepette Ekstra %5</h3>
+                            <p>Yurt içi otellerde 9 taksit imkânı.</p>
+                            <a class="btn" href="#">Detaylara bak</a>
+                        </div>
+                    </article>
+                    <article class="slide">
+                        <div class="slide-content">
+                            <h3>Erken Rezervasyon Fırsatı</h3>
+                            <p>%40’a varan indirimler!</p>
+                            <a class="btn" href="#">Fırsatları gör</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="dots" id="dots" aria-label="Slayt göstergeleri"></div>
+            </section>
+
+            <section class="promos" aria-label="Öne çıkan promosyonlar">
+                <article class="promo-card">
+                    <img src="@Url.Content("~/Content/img/axess.png")" alt="Axess kampanya" />
+                    <div>
+                        <strong>Axess 9 Taksit</strong>
+                        <p>Yurt içi otellerde vade farksız fırsat.</p>
+                    </div>
+                </article>
+                <article class="promo-card">
+                    <img src="@Url.Content("~/Content/img/ErkenIndirim.png")" alt="Erken rezervasyon" />
+                    <div>
+                        <strong>Erken Rezervasyon Başladı</strong>
+                        <p>Şimdi yerini ayırt %30 daha az öde</p>
+                    </div>
+                </article>
+                <article class="promo-card">
+                    <img src="@Url.Content("~/Content/img/TermalKupon.png")" alt="Termal otel kampanyası" />
+                    <div>
+                        <strong>Termal Ve Doğa Otellerinde İndirim</strong>
+                        <p>Seçili otellerde kupon fırsatı</p>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </section>
+
+    <!-- POPÜLER DESTİNASYONLAR -->
+    <section class="section" aria-labelledby="popularTitle">
+        <div class="section-head">
+            <h2 id="popularTitle">Popüler Destinasyonlar</h2>
+            <div class="filters">
+                <button class="chip active" data-filter="all">Tümü</button>
+                <button class="chip" data-filter="beach">Deniz</button>
+                <button class="chip" data-filter="city">Şehir</button>
+                <button class="chip" data-filter="nature">Doğa</button>
+            </div>
+        </div>
+
+        <div id="cards" class="cards" aria-live="polite"></div>
+
+        <div style="margin-top:20px; text-align:center;">
+            <a href="@Url.Action("Hotel_List", "Home", new { reset = 1 })"
+               style="padding:12px 24px; font-size:18px; border:1px solid #444; border-radius:6px; text-decoration:none; display:inline-block;">
+                Tümünü Gör
+            </a>
+        </div>
+
+    </section>
+
+    <!-- YORUMLAR CAROUSEL -->
+    <section class="section alt" aria-labelledby="reviewTitle">
+        <h2 id="reviewTitle">Kullanıcı Yorumları</h2>
+        <div class="carousel" id="carousel" aria-roledescription="carousel">
+            <button class="carousel-btn prev" aria-label="Önceki yorum">‹</button>
+            <ul class="carousel-track" aria-live="polite"></ul>
+            <button class="carousel-btn next" aria-label="Sonraki yorum">›</button>
+        </div>
+    </section>
+
+    <!-- BÜLTEN -->
+    <section class="cta" aria-labelledby="ctaTitle">
+        <h2 id="ctaTitle">Özel fırsatları kaçırma</h2>
+        <form id="newsletterForm" class="inline-form">
+            <label for="email" class="sr-only">E-posta</label>
+            <input id="email" name="email" type="email" placeholder="E-posta adresiniz" required />
+            <button type="submit" class="btn">Kayıt Ol</button>
+            <p id="newsletterMsg" class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+    </section>

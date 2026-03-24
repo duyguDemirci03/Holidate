@@ -1,0 +1,822 @@
+﻿
+@model Holidate.Models.Hotel
+
+@{
+    ViewBag.Title = "Otel Bilgisi";
+
+    int nights = ViewBag.NightsForInfo ?? 0;
+    int people = ViewBag.PeopleForInfo ?? 0;
+    decimal totalPrice = ViewBag.TotalPriceForInfo ?? 0m;
+
+
+}
+
+<h2>Otel Bilgisi</h2>
+
+<style>
+
+
+
+
+
+    .hotel-info-container {
+        max-width: 1000px;
+        margin: 20px auto;
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        padding: 20px;
+    }
+
+    .hotel-info-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 15px;
+    }
+
+    .hotel-info-name {
+        font-size: 24px;
+        font-weight: 700;
+        color: #003c80;
+    }
+
+    .hotel-info-location {
+        font-size: 13px;
+        color: #555;
+    }
+
+    .hotel-info-stars {
+        margin-top: 6px;
+        color: #f2b01e;
+        font-size: 14px;
+    }
+
+    .hotel-info-image {
+        margin-top: 10px;
+    }
+
+        .hotel-info-image img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+    .hotel-info-body {
+        margin-top: 20px;
+    }
+
+    .section-title {
+        font-weight: 600;
+        margin-top: 10px;
+        margin-bottom: 6px;
+        font-size: 15px;
+        color: #333;
+    }
+
+    .room-select-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 8px;
+        margin-bottom: 10px;
+    }
+
+        .room-select-row select,
+        .room-select-row input {
+            padding: 4px 8px;
+            font-size: 13px;
+        }
+
+        .room-select-row button {
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 4px;
+            border: none;
+            background: #003c80;
+            color: #fff;
+        }
+
+    .back-link {
+        margin-top: 15px;
+    }
+    /* Görsel galeri */
+    .hotel-main-image {
+        width: 100%;
+        max-height: 320px;
+        object-fit: cover;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .hotel-gallery-thumbs {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+        .hotel-gallery-thumbs img {
+            width: 90px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+
+            .hotel-gallery-thumbs img:hover {
+                border-color: #003c80;
+            }
+
+    /* Tam ekran lightbox */
+    .image-lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.8);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+    }
+
+        .image-lightbox img {
+            position: relative;
+            z-index: 1;
+        }
+
+        .image-lightbox,
+        .image-lightbox * {
+            color: #fff !important;
+        }
+    /* Kapatma çarpısı */
+    .image-lightbox-close {
+        position: fixed;
+        top: 20px;
+        right: 25px;
+        font-size: 36px;
+        z-index: 10002; /* RESMİN ÜSTÜNDE */
+        background: rgba(0,0,0,0.35);
+        padding: 6px 10px;
+        border-radius: 50%;
+    }
+
+    .image-lightbox {
+        display: none;
+    }
+
+        .image-lightbox.open {
+            display: flex;
+        }
+
+    .image-lightbox-close {
+        position: fixed;
+        top: 20px;
+        right: 25px;
+        font-size: 36px;
+        color: #fff;
+        cursor: pointer;
+        font-weight: 700;
+        z-index: 10000;
+        line-height: 1;
+        padding: 6px 10px;
+        border-radius: 50%;
+        background: rgba(0,0,0,0.4);
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+        .image-lightbox-close:hover {
+            background: rgba(0,0,0,0.7);
+            transform: scale(1.1);
+        }
+
+
+    /* Ana görsel üzerindeki oklar */
+    .gallery-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #ffffffcc;
+        border: 1px solid #ddd;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+        .gallery-nav-btn:hover {
+            background: #fff;
+        }
+
+    .gallery-nav-left {
+        left: 10px;
+    }
+
+    .gallery-nav-right {
+        right: 10px;
+    }
+
+    /* Lightbox ok butonları */
+    /* Sağ - sol oklar */
+    .lightbox-nav {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 48px;
+        z-index: 10001;
+        background: rgba(0,0,0,0.25);
+        padding: 10px 14px;
+        border-radius: 50%;
+        user-select: none;
+    }
+
+        .lightbox-nav:hover,
+        .image-lightbox-close:hover {
+            background: rgba(0,0,0,0.65);
+        }
+
+    .lightbox-left {
+        left: 30px;
+    }
+
+    .lightbox-right {
+        right: 30px;
+    }
+
+    /* --- GENEL: her şey siyah --- */
+    .hotel-info-container,
+    .hotel-info-container * {
+        color: #000 !important;
+    }
+
+
+        /* --- BUTON: Rezervasyona devam et --- */
+        .hotel-info-container .room-select-row button {
+            color: #fff !important;
+            background: #003c80 !important;
+            font-weight: 600;
+        }
+
+
+    /* --- OTEL İSMİ & KONUM --- */
+    .hotel-info-name {
+        color: #003c80 !important; /* Lacivert */
+    }
+
+    .hotel-info-location {
+        color: #003c80 !important; /* Lacivert */
+    }
+
+
+    /* --- YILDIZLAR TURUNCU --- */
+    .hotel-info-stars {
+        color: #f2b01e !important; /* Turuncu */
+    }
+
+
+    /* --- FİYAT ALANI YEŞİL --- */
+    .hotel-info-header div span,
+    .hotel-info-header .total-price-box,
+    .hotel-info-header .price-result,
+    .hotel-info-header strong {
+        color: darkgreen !important;
+        font-weight: 700 !important;
+    }
+</style>
+
+
+<div class="hotel-info-container">
+
+    <div class="hotel-info-container">
+        <!-- ÜST BİLGİ / FİYAT ALANI -->
+        <div class="hotel-info-header">
+            <div>
+                <div class="hotel-info-name">@Model.Name</div>
+                <div class="hotel-info-location">
+                    @Model.Country - @Model.City
+                </div>
+                <div class="hotel-info-stars">
+                    @{
+                        for (int i = 0; i < Model.Stars; i++)
+                        {
+                            @:★
+                        }
+                    }
+                </div>
+            </div>
+
+
+            <div>
+                <div style="font-size:13px; color:#555;">Başlangıç</div>
+
+                <div style="font-size:20px; color:darkblue; font-weight:700;">
+                    @Model.PricePerNight.ToString("0") ₺
+                </div>
+
+                <div style="font-size:12px; color:#777;">
+                    <span id="calculatedPrice"
+                          data-server-nights="@nights"
+                          data-server-people="@people"
+                          data-server-total="@totalPrice">
+                        @if (nights > 0 && people > 0 && totalPrice > 0)
+                        {
+                            @:@nights gece, @people kişi için toplam: @totalPrice.ToString("N0") ₺
+                        }
+                        else
+                        {
+                            @:gecelik kişi başı
+                        }
+                    </span>
+                </div>
+
+
+                @if (ViewBag.DraftTotal != null)
+                {
+                    <div style="font-weight:800; color:darkgreen; margin-top:6px;">
+                        Seçilen oda: @ViewBag.DraftRoom <br />
+                        @ViewBag.DraftNights gece, @ViewBag.DraftPeople kişi için toplam: @(((decimal)ViewBag.DraftTotal).ToString("N0")) ₺
+                    </div>
+                }
+
+
+
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ANA GÖRSEL + GALERİ -->
+    <div class="hotel-info-image">
+        @{
+            var imgs = (Model.ImageUrl ?? "")
+                       .Split('|')
+                       .Where(x => !string.IsNullOrWhiteSpace(x))
+                       .ToList();
+
+            var mainImg = imgs.FirstOrDefault();
+        }
+
+        @if (!string.IsNullOrEmpty(mainImg))
+        {
+            <div style="position:relative;">
+                <img src="@mainImg"
+                     alt="@Model.Name"
+                     id="mainGalleryImage"
+                     class="hotel-main-image"
+                     data-index="0"
+                     data-images="@string.Join("|", imgs)" />
+
+                @if (imgs.Count > 1)
+                {
+                    <div class="gallery-nav-btn gallery-nav-left" data-dir="prev">&lt;</div>
+                    <div class="gallery-nav-btn gallery-nav-right" data-dir="next">&gt;</div>
+                }
+            </div>
+        }
+        else
+        {
+            <img src="~/Content/no-hotel.jpg"
+                 alt="@Model.Name"
+                 class="hotel-main-image" />
+        }
+
+        @if (imgs.Count > 1)
+        {
+            <div class="hotel-gallery-thumbs">
+                @foreach (var url in imgs)
+                {
+                    <img src="@url"
+                         class="gallery-img"
+                         data-full="@url"
+                         alt="@Model.Name" />
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Tam ekran lightbox (istersen eski js ile kullanıyorduk) -->
+    <div id="imgLightbox" class="image-lightbox">
+        <span class="image-lightbox-close">&times;</span>
+        <span class="lightbox-nav lightbox-left" data-dir="prev">&#10094;</span>
+        <span class="lightbox-nav lightbox-right" data-dir="next">&#10095;</span>
+        <img id="imgLightboxImg" src="" alt="Büyük Görsel" />
+    </div>
+
+    <!-- ALT KISIM: Oda seçimi + açıklamalar -->
+    <div class="room-options-list" style="margin-top: 20px; border-top: 1px solid #eee;">
+        <h3 style="margin-top: 10px; font-size: 16px;">Mevcut Oda Tipleri</h3>
+
+        @* Standart Oda *@
+        <div class="room-option-card" data-room-key="standart" data-room-mult="1.0" style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #ddd; padding: 10px; margin-bottom: 8px; border-radius: 6px;">
+            <span style="font-weight: 600;">Standart Oda (x1.0)</span>
+            <button type="button" class="btn-room-details" data-room-key="standart" style="background: #f0f0f0; color: #003c80; border: 1px solid #003c80; padding: 5px 10px; font-size: 12px; cursor: pointer;">
+                Detayları Gör
+            </button>
+        </div>
+
+        @* Aile Odası *@
+        <div class="room-option-card" data-room-key="aile" data-room-mult="1.25" style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #ddd; padding: 10px; margin-bottom: 8px; border-radius: 6px;">
+            <span style="font-weight: 600;">Aile Odası (x1.25)</span>
+            <button type="button" class="btn-room-details" data-room-key="aile" style="background: #f0f0f0; color: #003c80; border: 1px solid #003c80; padding: 5px 10px; font-size: 12px; cursor: pointer;">
+                Detayları Gör
+            </button>
+        </div>
+
+        @* Deluxe Oda *@
+        <div class="room-option-card" data-room-key="deluxe" data-room-mult="1.5" style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #ddd; padding: 10px; margin-bottom: 8px; border-radius: 6px;">
+            <span style="font-weight: 600;">Deluxe Oda (x1.5)</span>
+            <button type="button" class="btn-room-details" data-room-key="deluxe" style="background: #f0f0f0; color: #003c80; border: 1px solid #003c80; padding: 5px 10px; font-size: 12px; cursor: pointer;">
+                Detayları Gör
+            </button>
+        </div>
+
+        @* Suit Oda *@
+        <div class="room-option-card" data-room-key="suite" data-room-mult="2.0" style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #ddd; padding: 10px; margin-bottom: 8px; border-radius: 6px;">
+            <span style="font-weight: 600;">Suit Oda (x2.0)</span>
+            <button type="button" class="btn-room-details" data-room-key="suite" style="background: #f0f0f0; color: #003c80; border: 1px solid #003c80; padding: 5px 10px; font-size: 12px; cursor: pointer;">
+                Detayları Gör
+            </button>
+        </div>
+
+
+
+        @using (Html.BeginForm("CreateDraft", "Home", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.Hidden("hotelId", Model.HotelId)
+
+           
+            <input type="hidden" name="nights" id="hdNights" value="0" />
+            <input type="hidden" name="adults" id="hdAdults" value="0" />
+            <input type="hidden" name="children" id="hdChildren" value="0" />
+            <input type="hidden" name="checkIn" id="hdCheckIn" value="" />
+            <input type="hidden" name="checkOut" id="hdCheckOut" value="" />
+            <input type="hidden" name="roomMultiplier" id="hdRoomMult" value="1" />
+            <input type="hidden" name="roomType" id="hdRoomType" value="standart" />
+
+            <div style="margin-top: 15px; padding-top: 10px; border-top: 1px solid #eee;">
+                <p style="font-size: 14px; margin-bottom: 10px;">
+                    Seçiminiz: <strong id="currentRoomName" style="color:#003c80;">Standart Oda</strong>
+                </p>
+                <button type="submit" class="btn" style="background: darkgreen; color: #fff; padding: 10px 20px; cursor: pointer; border: none; border-radius: 4px;">
+                    Rezervasyona Devam Et
+                </button>
+            </div>
+        }
+    </div>
+
+
+    <div class="section-title">Otel Hakkında</div>
+    <p style="font-size:13px; color:#555;">
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            @Model.Description
+        }
+
+    </p>
+
+
+    @if (Has(Model.AccommodationType) || Has(Model.AccommodationNotes))
+    {
+        <h3>Konaklama Özellikleri</h3>
+        <table class="table table-bordered">
+            @if (Has(Model.AccommodationType))
+            {
+                <tr>
+                    <th style="width:20%;">Konaklama Tipi:</th>
+                    <td>@Model.AccommodationType</td>
+                </tr>
+            }
+            @if (Has(Model.AccommodationNotes))
+            {
+                <tr>
+                    <th>Konaklama Açıklaması:</th>
+                    <td>@Html.Raw(Model.AccommodationNotes.Replace("\n", "<br />"))</td>
+                </tr>
+            }
+        </table>
+    }
+
+
+
+    @if (Has(Model.GeneralInfo))
+    {
+        <h3>Genel Bilgiler</h3>
+        <table class="table table-bordered">
+            <tr>
+                <td>@Html.Raw(Model.GeneralInfo.Replace("\n", "<br />"))</td>
+            </tr>
+        </table>
+    }
+
+
+    @if (Has(Model.LocationInfo))
+    {
+        <h3>Konum Bilgileri</h3>
+        <table class="table table-bordered">
+            <tr>
+                <td>@Html.Raw(Model.LocationInfo.Replace("\n", "<br />"))</td>
+            </tr>
+        </table>
+    }
+
+
+
+    @functions{
+        bool Has(string s)
+        {
+            return !string.IsNullOrWhiteSpace(s);
+        }
+
+        bool HasList(string s)
+        {
+            if (string.IsNullOrWhiteSpace(s)) return false;
+
+            return s.Split(',')
+                    .Any(x => !string.IsNullOrWhiteSpace(x));
+        }
+        // küçük helper: "x, y, z" → <li>x</li>...
+        public IHtmlString RenderList(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                return new HtmlString("<span>Bilgi eklenmemiş.</span>");
+
+            var items = text.Split(',')
+                            .Select(x => x.Trim())
+                            .Where(x => !string.IsNullOrWhiteSpace(x));
+            var sb = new System.Text.StringBuilder("<ul>");
+            foreach (var i in items)
+            {
+                sb.Append("<li>").Append(System.Web.HttpUtility.HtmlEncode(i)).Append("</li>");
+            }
+            sb.Append("</ul>");
+            return new HtmlString(sb.ToString());
+        }
+    }
+
+
+    @if (HasList(Model.Facilities))
+    {
+        <h3>Otel Özellikleri</h3>
+        <div>@RenderList(Model.Facilities)</div>
+    }
+
+    @if (HasList(Model.FreeActivities))
+    {
+        <h3>Ücretsiz Aktiviteler</h3>
+        <div>@RenderList(Model.FreeActivities)</div>
+    }
+
+    @if (HasList(Model.PaidActivities))
+    {
+        <h3>Ücretli Aktiviteler</h3>
+        <div>@RenderList(Model.PaidActivities)</div>
+    }
+
+
+
+
+    @if (Has(Model.OtherNotes))
+    {
+        <h3>Diğer Notlar</h3>
+        <table class="table table-bordered">
+            <tr>
+                <td>@Html.Raw(Model.OtherNotes.Replace("\n", "<br />"))</td>
+            </tr>
+        </table>
+    }
+
+
+
+    <div class="back-link">
+        @Html.ActionLink("Tüm otellere geri dön", "Hotel_List", "Home")
+    </div>
+</div>
+
+
+<div id="roomDetailModal" class="modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:1000;">
+    <div class="modal-content" style="/* stil */">
+
+        <button class="close-btn" onclick="closeRoomModal()" style="/* stil */">&times;</button>
+
+        <h3 id="modalRoomName" style="/* stil */">Oda Tipi Adı</h3>
+
+        <p id="modalRoomDescription" style="/* stil */"></p>
+
+        <div id="modalAmenities" style="/* stil */">
+        </div>
+
+        <div style="/* stil */">
+            <div id="modalRoomPrice" style="/* stil */">
+                Toplam Fiyat: -- ₺
+            </div>
+            <button id="selectRoomButton" class="btn" style="/* stil */">
+                Bu Odayı Seç
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+        // --- 1. VERİ YAPILARI (Global Tanımlamalar) ---
+        const ROOM_DETAILS = {
+            'standart': {
+                name: 'Standart Oda',
+                mult: 1.0,
+                description: 'Konforlu temel konaklama. 20-25 m² büyüklüğünde. Çift kişilik veya iki ayrı yatak seçeneği.',
+                amenities: ['Ücretsiz Wi-Fi', 'TV', 'Minibar (ücretli)', 'Klima', 'Banyo/Duş']
+            },
+            'aile': {
+                name: 'Aile Odası',
+                mult: 1.25,
+                description: 'Geniş aile konaklaması için ideal. 35-40 m² büyüklüğünde. Genellikle bağlantılı iki oda veya ranzalı tek oda.',
+                amenities: ['Ücretsiz Wi-Fi', 'TV (2 Adet)', 'Minibar', 'Klima', 'Geniş Banyo', 'Ekstra oturma alanı']
+            },
+            'deluxe': {
+                name: 'Deluxe Oda',
+                mult: 1.5,
+                description: 'Üst düzey konfor ve manzara. 30-35 m² büyüklüğünde. Premium yatak ve lüks banyo malzemeleri.',
+                amenities: ['Ücretsiz Wi-Fi (Hızlı)', 'Akıllı TV', 'Geniş Minibar (ilk dolum ücretsiz)', 'Deniz Manzaralı', 'Küvet/Jakuzi']
+            },
+            'suite': {
+                name: 'Suit Oda',
+                mult: 2.0,
+                description: 'Ayrı oturma odasına sahip lüks ve büyük daire. 45-55 m² büyüklüğünde. En iyi olanaklar ve ayrıcalıklı hizmetler.',
+                amenities: ['Özel karşılama', 'Ayrı oturma odası', 'Çalışma masası', 'Büyük Balkon/Teras', 'Kahve makinesi']
+            }
+        };
+
+        // --- 2. ANA FONKSİYONLAR VE FİYAT HESAPLAMA ---
+        (function () {
+            // Veritabanı Değerleri
+            const basePricePerNight = @Model.PricePerNight.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            const availableRooms = {
+                'standart': '@Model.HasStandart' === 'True',
+                'aile': '@Model.HasFamily' === 'True',
+                'deluxe': '@Model.HasDeluxe' === 'True',
+                'suite': '@Model.HasSuite' === 'True'
+            };
+
+            // Oda Kısıtlamalarını Uygula
+            Object.keys(availableRooms).forEach(key => {
+                if (!availableRooms[key]) {
+                    delete ROOM_DETAILS[key];
+                    const card = document.querySelector(`.room-option-card[data-room-key="${key}"]`);
+                    if (card) card.remove();
+                }
+            });
+
+            // LocalStorage Verilerini Oku (Anasayfa ile tam uyumlu)
+            let nights = parseInt(localStorage.getItem('holidate_nights') || '0');
+            let adults = parseInt(localStorage.getItem('holidate_adults') || '1');
+            let children = parseInt(localStorage.getItem('holidate_children') || '0');
+            let checkIn = localStorage.getItem('holidate_checkIn') || '';
+            let checkOut = localStorage.getItem('holidate_checkOut') || '';
+
+            if (nights <= 0) nights = 1; // En az 1 gece
+            const totalPeople = adults + children;
+
+            function formatPrice(price) {
+                return price.toLocaleString('tr-TR', { minimumFractionDigits: 0 }) + ' ₺';
+            }
+
+            function setHiddenFields(roomKey, mult) {
+                const fields = {
+                    'hdNights': nights,
+                    'hdAdults': adults,
+                    'hdChildren': children,
+                    'hdCheckIn': checkIn,
+                    'hdCheckOut': checkOut,
+                    'hdRoomMult': String(mult).replace('.', ','),
+                    'hdRoomType': roomKey
+                };
+                Object.keys(fields).forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = fields[id];
+                });
+            }
+
+            window.updatePrice = function(roomKey) {
+                const room = ROOM_DETAILS[roomKey];
+                const priceDisplay = document.getElementById('calculatedPrice');
+                if (!room || !priceDisplay) return;
+
+                setHiddenFields(roomKey, room.mult);
+
+                const currentRoomNameDisplay = document.getElementById('currentRoomName');
+                if (currentRoomNameDisplay) currentRoomNameDisplay.textContent = room.name;
+
+                const total = basePricePerNight * nights * totalPeople * room.mult;
+
+                priceDisplay.style.color = 'darkgreen';
+                priceDisplay.style.fontWeight = '700';
+
+                let html = `
+                    <span style="font-size: 17px; color: #003c80;">
+                        ${nights} gece, ${totalPeople} kişi için toplam: ${formatPrice(total)}
+                    </span>
+                    <br/><small style="font-weight:400; color:#666;">(Oda: ${room.name})</small>
+                `;
+
+                if (room.mult > 1) {
+                    const extra = total - (basePricePerNight * nights * totalPeople);
+                    html += `<br /><span style="color:#f2b01e; font-size:12px;">+ ${formatPrice(extra)} Oda Farkı</span>`;
+                }
+                priceDisplay.innerHTML = html;
+            };
+
+            window.loadRoomDetails = function(roomKey) {
+                const room = ROOM_DETAILS[roomKey];
+                if (!room) return;
+
+                document.getElementById('modalRoomName').textContent = room.name;
+                document.getElementById('modalRoomDescription').textContent = room.description;
+
+                const total = basePricePerNight * nights * totalPeople * room.mult;
+                document.getElementById('modalRoomPrice').textContent = `Toplam Fiyat: ${formatPrice(total)}`;
+
+                const amenitiesList = document.getElementById('modalAmenities');
+                amenitiesList.innerHTML = `<h4>Oda Olanakları</h4><ul>${room.amenities.map(a => `<li>${a}</li>`).join('')}</ul>`;
+
+                document.getElementById('selectRoomButton').setAttribute('data-room-key', roomKey);
+                document.getElementById('roomDetailModal').style.display = 'flex';
+            };
+
+            // Event Listeners
+            document.addEventListener('click', function (e) {
+                if (e.target.classList.contains('btn-room-details')) {
+                    loadRoomDetails(e.target.getAttribute('data-room-key'));
+                }
+                if (e.target.id === 'selectRoomButton') {
+                    updatePrice(e.target.getAttribute('data-room-key'));
+                    document.getElementById('roomDetailModal').style.display = 'none';
+                }
+            });
+
+            // Başlangıç tetiklemesi
+            const initialKey = document.getElementById('hdRoomType')?.value || 'standart';
+            window.updatePrice(initialKey);
+        })();
+
+        // --- 3. GALERİ VE LIGHTBOX SİSTEMİ ---
+        document.addEventListener("DOMContentLoaded", function () {
+            const main = document.getElementById("mainGalleryImage");
+            const lightbox = document.getElementById("imgLightbox");
+            const lbImg = document.getElementById("imgLightboxImg");
+
+            if (!main || !lightbox || !lbImg) return;
+
+            const imgs = (main.getAttribute("data-images") || "").split("|").map(s => s.trim()).filter(Boolean);
+            let idx = parseInt(main.getAttribute("data-index") || "0", 10);
+
+            function showImage(i) {
+                if (!imgs.length) return;
+                idx = (i + imgs.length) % imgs.length;
+                main.src = imgs[idx];
+                main.setAttribute("data-index", idx);
+            }
+
+            document.querySelectorAll(".gallery-nav-btn").forEach(btn => {
+                btn.addEventListener("click", () => showImage(btn.getAttribute("data-dir") === "next" ? idx + 1 : idx - 1));
+            });
+
+            document.querySelectorAll(".gallery-img").forEach(t => {
+                t.addEventListener("click", () => {
+                    const i = imgs.indexOf(t.getAttribute("data-full") || t.src);
+                    if (i >= 0) showImage(i);
+                });
+            });
+
+            main.addEventListener("click", () => {
+                lbImg.src = main.src;
+                lightbox.style.display = "flex";
+                document.body.style.overflow = "hidden";
+            });
+
+            lightbox.querySelector(".image-lightbox-close")?.addEventListener("click", () => {
+                lightbox.style.display = "none";
+                document.body.style.overflow = "";
+            });
+
+            lightbox.querySelector(".lightbox-left")?.addEventListener("click", () => { showImage(idx - 1); lbImg.src = main.src; });
+            lightbox.querySelector(".lightbox-right")?.addEventListener("click", () => { showImage(idx + 1); lbImg.src = main.src; });
+        });
+
+        function closeRoomModal() {
+            document.getElementById('roomDetailModal').style.display = 'none';
+        }
+    </script>
+}

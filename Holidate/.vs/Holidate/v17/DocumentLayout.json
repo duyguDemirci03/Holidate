@@ -1,0 +1,253 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\HP\\source\\repos\\Holidate\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|c:\\users\\hp\\source\\repos\\holidate\\holidate\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\controllers\\hotelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\controllers\\hotelscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\views\\home\\hotel_info.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\views\\home\\hotel_info.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\views\\home\\payment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\views\\home\\payment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\views\\home\\hotel_list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\views\\home\\hotel_list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\scripts\\js\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\scripts\\js\\app.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\models\\bookingdraft.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\models\\bookingdraft.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\models\\hotel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\models\\hotel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\views\\hotels\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\views\\hotels\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\content\\css\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\content\\css\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|C:\\Users\\HP\\source\\repos\\Holidate\\holidate\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{203FBA86-8CB3-4200-BE00-D92B0C03C8D7}|Holidate\\Holidate.csproj|solutionrelative:holidate\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Holidate\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Holidate\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAwwDcAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T20:47:21.291Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Holidate\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Holidate\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T19:14:35.223Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Hotel_Info.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Home\\Hotel_Info.cshtml",
+              "RelativeDocumentMoniker": "Holidate\\Views\\Home\\Hotel_Info.cshtml",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Home\\Hotel_Info.cshtml",
+              "RelativeToolTip": "Holidate\\Views\\Home\\Hotel_Info.cshtml",
+              "ViewState": "AgIAAMIBAAAAAAAAAAAnwMkBAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T10:58:36.861Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Payment.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Home\\Payment.cshtml",
+              "RelativeDocumentMoniker": "Holidate\\Views\\Home\\Payment.cshtml",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Home\\Payment.cshtml",
+              "RelativeToolTip": "Holidate\\Views\\Home\\Payment.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAYwAMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T19:08:10.53Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HotelsController.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Controllers\\HotelsController.cs",
+              "RelativeDocumentMoniker": "Holidate\\Controllers\\HotelsController.cs",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Controllers\\HotelsController.cs",
+              "RelativeToolTip": "Holidate\\Controllers\\HotelsController.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAgwBkAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T20:47:35.054Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Holidate\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Holidate\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAJUAAAAAAAAAAAAAAKIAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-17T21:20:02.312Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Hotel_List.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Home\\Hotel_List.cshtml",
+              "RelativeDocumentMoniker": "Holidate\\Views\\Home\\Hotel_List.cshtml",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Home\\Hotel_List.cshtml",
+              "RelativeToolTip": "Holidate\\Views\\Home\\Hotel_List.cshtml",
+              "ViewState": "AgIAAOoBAAAAAAAAAAAYwAMCAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T19:31:00.16Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "app.js",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Scripts\\js\\app.js",
+              "RelativeDocumentMoniker": "Holidate\\Scripts\\js\\app.js",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Scripts\\js\\app.js",
+              "RelativeToolTip": "Holidate\\Scripts\\js\\app.js",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAAAHQAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-12-17T19:30:08.449Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "BookingDraft.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Models\\BookingDraft.cs",
+              "RelativeDocumentMoniker": "Holidate\\Models\\BookingDraft.cs",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Models\\BookingDraft.cs",
+              "RelativeToolTip": "Holidate\\Models\\BookingDraft.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAuwB4AAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T19:13:41.271Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Hotels\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Holidate\\Views\\Hotels\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Hotels\\Edit.cshtml",
+              "RelativeToolTip": "Holidate\\Views\\Hotels\\Edit.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAAAQwFAAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T18:54:40.465Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Hotel.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Models\\Hotel.cs",
+              "RelativeDocumentMoniker": "Holidate\\Models\\Hotel.cs",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Models\\Hotel.cs",
+              "RelativeToolTip": "Holidate\\Models\\Hotel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T18:51:54.065Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "About.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Home\\About.cshtml",
+              "RelativeDocumentMoniker": "Holidate\\Views\\Home\\About.cshtml",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Home\\About.cshtml",
+              "RelativeToolTip": "Holidate\\Views\\Home\\About.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB4AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T10:38:29.418Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "styles.css",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Content\\css\\styles.css",
+              "RelativeDocumentMoniker": "Holidate\\Content\\css\\styles.css",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Content\\css\\styles.css",
+              "RelativeToolTip": "Holidate\\Content\\css\\styles.css",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-12-17T10:40:20.948Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Holidate\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\HP\\source\\repos\\Holidate\\Holidate\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Holidate\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-17T10:46:16.945Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
